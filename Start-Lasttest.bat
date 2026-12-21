@@ -3,17 +3,17 @@ setlocal
 cd /d "%~dp0"
 set "K6_BROWSER_EXECUTABLE_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe"
 echo.
-echo === k6 Website-Lasttest ===
-echo Nur eigene Websites oder Websites mit Erlaubnis testen.
+echo === k6 Website Load Test ===
+echo Only test websites you own or have permission to test.
 echo.
-echo Modus waehlen:
-echo   1 = Browser: Chromium laedt Seite und Ressourcen; hohe Rechnerlast.
-echo   2 = HTTP: leichte virtuelle Nutzer; nur die eingegebene URL.
-choice /C 12 /N /M "Auswahl 1 oder 2: "
+echo Select test mode:
+echo   1 = Browser: Chromium loads the page and its resources. High system usage.
+echo   2 = HTTP: Lightweight virtual users. Requests only the entered URL.
+choice /C 12 /N /M "Select 1 or 2: "
 if errorlevel 2 goto chooseHttp
 if errorlevel 1 goto chooseBrowser
 
-echo Ungueltige Auswahl.
+echo Invalid selection.
 pause
 exit /b 1
 
@@ -29,21 +29,21 @@ set "DEFAULT_VUS=5"
 :askSettings
 echo.
 set "TARGET_URL="
-set /p "TARGET_URL=Website-Adresse eingeben, z.B. http://localhost/: "
+set /p "TARGET_URL=Enter website address, e.g. http://localhost/: "
 if not defined TARGET_URL (
-  echo Keine Adresse eingegeben.
+  echo No address entered.
   pause
   exit /b 1
 )
 echo.
 set "VUS="
-set /p "VUS=Gleichzeitige Nutzerzahl eingeben; Enter nimmt %DEFAULT_VUS%: "
+set /p "VUS=Enter the number of concurrent users. Press Enter to use %DEFAULT_VUS%: "
 if not defined VUS set "VUS=%DEFAULT_VUS%"
 set "DURATION="
-set /p "DURATION=Dauer eingeben, z.B. 30s oder 1m; Enter nimmt 30s: "
+set /p "DURATION=Enter the test duration, e.g. 30s or 1m. Press Enter for 30s."
 if not defined DURATION set "DURATION=30s"
 echo.
-echo Starte %MODE%-Test mit %VUS% gleichzeitigen Nutzern fuer %DURATION%.
+echo Starting %MODE%-test with %VUS% concurrent users for %DURATION%.
 echo.
 if /I "%MODE%"=="browser" goto runBrowser
 k6.exe run -e TARGET_URL="%TARGET_URL%" -e VUS=%VUS% -e DURATION=%DURATION% http-test.js
