@@ -1,0 +1,17 @@
+Installierte Komponenten fuer den Browser-Lasttest
+
+Erforderlich:
+- Grafana k6: 2.4.0 (Windows x64); k6.exe liegt in diesem Ordner.
+- Google Chrome: 158.0.8127.89 (Chromium-Browser, fuer k6/browser).
+- Windows: 64-bit (laut XAMPP Control Panel).
+
+Nur fuer eine lokale XAMPP-Website:
+- XAMPP: 8.2.12 (bereits auf dem Rechner installiert; Apache/MySQL nicht noetig,
+  wenn du nur eine externe Website testest).
+
+Nicht benoetigt:
+- Java/JDK, Node.js oder Python. Das Skript ist JavaScript, wird aber direkt von k6
+  ausgefuehrt.
+
+Hinweis: Die Versionsnummern sind die auf diesem Rechner ermittelten Versionen am
+03.12.2026. Updates koennen sie spaeter aendern.
